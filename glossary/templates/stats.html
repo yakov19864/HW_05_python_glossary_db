@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Статистика{% endblock %}
+{% block header %}Статистика{% endblock %}
+{% block content %}
+<div class="stats">
+    <p>Всего тем: <span>{{ topics|length }}</span></p>
+    <p>Всего терминов: <span>{{ total_terms }}</span></p>
+    {% if topics %}
+    <h2>Термины по темам</h2>
+    <ul>
+        {% for topic in topics %}
+        <li>{{ topic.name }}: <strong>{{ topic.terms.count }}</strong></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endblock %}

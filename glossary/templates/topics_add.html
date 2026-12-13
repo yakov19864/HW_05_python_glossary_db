@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Добавить тему{% endblock %}
+{% block header %}Добавление темы{% endblock %}
+{% block content %}
+{% if errors %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+<form method="post" action="{% url 'topics_add' %}">
+    {% csrf_token %}
+    <label>Название темы:
+        <input type="text" name="name" maxlength="80" value="{{ name_value }}">
+    </label>
+    <button type="submit">Создать тему</button>
+</form>
+{% endblock %}

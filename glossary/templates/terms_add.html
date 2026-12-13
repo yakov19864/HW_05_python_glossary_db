@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Добавить термин{% endblock %}
+{% block header %}Добавление термина{% endblock %}
+{% block content %}
+{% if not topics %}
+<p class="empty">Сначала <a href="{% url 'topics_add' %}">создайте хотя бы одну тему</a>.</p>
+{% else %}
+{% if errors %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+<form method="post" action="{% url 'terms_add' %}">
+    {% csrf_token %}
+    <label>Термин:
+        <input type="text" name="term" maxlength="100" value="{{ term_value }}">
+    </label>
+    <label>Определение:
+        <textarea name="definition" rows="5" maxlength="1000">{{ definition_value }}</textarea>
+    </label>
+    <label>Тема:
+        <select name="topic_id">
+            {% for topic in topics %}
+            <option value="{{ topic.id }}" {% if topic.id|stringformat:"s" == topic_id_value %}selected{% endif %}>
+                {{ topic.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="submit">Добавить термин</button>
+</form>
+{% endif %}
+{% endblock %}

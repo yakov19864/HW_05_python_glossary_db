@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Каталог терминов{% endblock %}
+{% block header %}Каталог терминов{% endblock %}
+{% block content %}
+{% if terms %}
+<ul class="terms">
+    {% for t in terms %}
+    <li>
+        <strong>{{ t.term }}</strong> — {{ t.definition }}
+        <span class="topic-tag">[{{ t.topic.name }}]</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Записей пока нет. <a href="{% url 'topics_add' %}">Создайте тему</a>.</p>
+{% endif %}
+{% endblock %}
